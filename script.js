@@ -100,7 +100,7 @@ function playAlarm() {
   } catch (e) {
     /* ignore playback errors */
   }
-  if (document.hidden && Notification && Notification.permission === "granted") {
+  if (document.hidden && window.Notification && Notification.permission === "granted") {
     new Notification("ポモドーロ完了！", { body: "次のセッションを始めましょう。" });
   }
 }
