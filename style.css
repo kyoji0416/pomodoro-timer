@@ -1,0 +1,237 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --work-color: #e8604c;
+  --short-color: #4c9be8;
+  --long-color: #6c5ce7;
+  --bg: #fdf6f0;
+  --card-bg: #ffffff;
+  --text: #2d2d2d;
+  --muted: #8a8a8a;
+}
+
+body {
+  font-family: "Hiragino Sans", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: background 0.4s ease;
+}
+
+.app {
+  background: var(--card-bg);
+  border-radius: 24px;
+  padding: 32px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.mode-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 10px 4px;
+  border: none;
+  border-radius: 12px;
+  background: #f1f1f1;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-btn.active {
+  background: var(--work-color);
+  color: white;
+  font-weight: bold;
+}
+
+.timer-circle {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto 28px;
+}
+
+.timer-circle svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: #f1f1f1;
+  stroke-width: 12;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--work-color);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 565.48;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear, stroke 0.4s ease;
+}
+
+.timer-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 44px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.controls button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.controls button:active {
+  transform: scale(0.96);
+}
+
+.controls .primary {
+  background: var(--work-color);
+  color: white;
+}
+
+.controls #resetBtn {
+  background: #f1f1f1;
+  color: var(--text);
+}
+
+.session-count {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.task-section {
+  text-align: left;
+  border-top: 1px solid #f1f1f1;
+  padding-top: 20px;
+}
+
+.task-section h2 {
+  font-size: 15px;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+#taskForm {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+#taskInput {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+#taskInput:focus {
+  outline: none;
+  border-color: var(--work-color);
+}
+
+#taskForm button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--text);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#taskList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+#taskList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #faf7f5;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+#taskList li.done span.task-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+#taskList li .task-text {
+  flex: 1;
+  word-break: break-word;
+}
+
+#taskList li button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+#taskList li button:hover {
+  color: var(--work-color);
+}
+
+/* mode color themes */
+body.mode-short .ring-progress { stroke: var(--short-color); }
+body.mode-short .mode-btn.active { background: var(--short-color); }
+body.mode-short .controls .primary { background: var(--short-color); }
+
+body.mode-long .ring-progress { stroke: var(--long-color); }
+body.mode-long .mode-btn.active { background: var(--long-color); }
+body.mode-long .controls .primary { background: var(--long-color); }
+
+body.mode-work .ring-progress { stroke: var(--work-color); }
+body.mode-work .mode-btn.active { background: var(--work-color); }
+body.mode-work .controls .primary { background: var(--work-color); }
